@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +44,13 @@ import androidx.navigation.compose.rememberNavController
 import com.example.routinetracker.ui.screens.PlaceholderScreen
 import com.example.routinetracker.ui.screens.TrackerTab
 import com.example.routinetracker.ui.theme.TrackerTheme
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.routinetracker.data.local.AppDatabase
+import com.example.routinetracker.data.repository.TodayRepository
+import com.example.routinetracker.ui.screens.TodayScreen
+import com.example.routinetracker.viewmodel.TodayViewModel
+import com.example.routinetracker.viewmodel.TodayViewModelFactory
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -71,6 +79,13 @@ fun RoutineApp(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route ?: TrackerTab.TODAY.route
 
+    val context = LocalContext.current
+    val database = remember { AppDatabase.getDatabase(context) }
+    val todayRepository = remember { TodayRepository(database.todayDao()) }
+    val todayViewModel: TodayViewModel = viewModel(
+        factory = TodayViewModelFactory(todayRepository)
+    )
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
@@ -88,7 +103,7 @@ fun RoutineApp(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Glow Routine Tracker",
+                        text = "Routine Tracker",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
@@ -188,7 +203,10 @@ fun RoutineApp(
         ) {
             TrackerTab.entries.forEach { tab ->
                 composable(tab.route) {
-                    PlaceholderScreen(tab = tab)
+                    when (tab) {
+                        TrackerTab.TODAY -> TodayScreen(viewModel = todayViewModel)
+                        else -> PlaceholderScreen(tab = tab)
+                    }
                 }
             }
         }
