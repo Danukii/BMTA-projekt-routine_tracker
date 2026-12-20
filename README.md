@@ -1,6 +1,6 @@
-# ✨ Glow Routine Tracker
+# ✨ Routine Tracker
 
-Mobilní aplikace pro Android napsaná v jazyce **Kotlin** pomocí **Jetpack Compose**. Slouží jako komplexní osobní organizér pro sledování denních rutin, návyků, péče o sebe, cvičení, nákupů i osobních financí. Projekt vznikl jako semestrální práce do předmětu *Mobilní technologie a aplikace (BMTA)*.
+Mobilní aplikace pro Android napsaná v jazyce **Kotlin** pomocí **Jetpack Compose**. Slouží jako komplexní osobní organizér pro sledování denních rutin, návyků, péče o sebe, cvičení, nákupů i osobních financí. Projekt vznikl jako semestrální práce do předmětu *Mobile technologies and applications (BMTA)*.
 
 ---
 
